@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#060c0a" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <title>Echo Ping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'system';
+        var motion = 'system';
+        var highContrast = false;
+        try {
+          var raw = localStorage.getItem('echo-ping:settings:v1');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.theme === 'dark' || parsed.theme === 'light' || parsed.theme === 'system') {
+                theme = parsed.theme;
+              }
+              if (parsed.motion === 'system' || parsed.motion === 'full' || parsed.motion === 'reduced') {
+                motion = parsed.motion;
+              }
+              if (parsed.highContrast === true) {
+                highContrast = true;
+              }
+            }
+          }
+        } catch (err) {
+          /* Ignore blocked storage */
+        }
+
+        var prefersLight = false;
+        var prefersReduced = false;
+        try {
+          prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (err) {
+          /* Ignore missing matchMedia */
+        }
+
+        var resolvedTheme = theme === 'system' ? (prefersLight ? 'light' : 'dark') : theme;
+        var resolvedMotion = motion === 'system' ? (prefersReduced ? 'reduced' : 'full') : motion;
+
+        root.setAttribute('data-theme', resolvedTheme);
+        root.setAttribute('data-motion', resolvedMotion);
+        if (highContrast) {
+          root.setAttribute('data-contrast', 'high');
+        }
+
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) {
+          schemeMeta.setAttribute('content', theme === 'system' ? 'light dark' : resolvedTheme);
+        }
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', resolvedTheme === 'light' ? '#edf2ef' : '#060c0a');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
