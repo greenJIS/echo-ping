@@ -43,7 +43,7 @@ export const SETTINGS_STORAGE_KEY = 'echo-ping:settings:v1';
 export const SAVE_STORAGE_KEY = 'echo-ping:save:v1';
 
 export const DEFAULT_SETTINGS: SettingsState = {
-  theme: 'system',
+  theme: 'light',
   soundEnabled: true,
   volume: 0.75,
   haptics: true,

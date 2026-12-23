@@ -138,7 +138,7 @@ function readInitialTheme(): ResolvedTheme {
       return attr;
     }
   }
-  return 'dark';
+  return 'light';
 }
 
 function parseColor(color: string): Rgba {

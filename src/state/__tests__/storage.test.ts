@@ -33,7 +33,8 @@ afterEach(() => {
 });
 
 describe('storage: settings persistence & fallback', () => {
-  it('returns default settings when storage is empty or corrupted JSON', () => {
+  it('defaults theme to light and returns default settings when storage is empty or corrupted JSON', () => {
+    expect(DEFAULT_SETTINGS.theme).toBe('light');
     const mem = new MemoryStorage();
     expect(loadSettings(mem)).toEqual(DEFAULT_SETTINGS);
 
