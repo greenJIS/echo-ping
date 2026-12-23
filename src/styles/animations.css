@@ -1,0 +1,302 @@
+@keyframes sonar-ring-expand {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes splash-exit-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes arc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counter-pop {
+  0% {
+    transform: translateY(2px) scale(0.94);
+    opacity: 0.72;
+  }
+  55% {
+    transform: translateY(-2px) scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes counter-roll-in {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes chime-halo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--chime-soft), var(--shadow-glass);
+  }
+  50% {
+    box-shadow: 0 0 0 6px var(--chime-soft), var(--shadow-glass);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes coach-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--sonar-glow), var(--shadow-glass);
+  }
+  50% {
+    box-shadow: 0 0 0 7px var(--sonar-soft), var(--shadow-glass);
+  }
+}
+
+@keyframes screen-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes screen-enter-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes backdrop-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes star-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.theme-crossfade {
+  transition:
+    background-color var(--duration-theme) var(--ease-theme),
+    border-color var(--duration-theme) var(--ease-theme),
+    color var(--duration-theme) var(--ease-theme),
+    box-shadow var(--duration-theme) var(--ease-theme),
+    fill var(--duration-theme) var(--ease-theme),
+    stroke var(--duration-theme) var(--ease-theme);
+}
+
+.segmented-thumb {
+  transition:
+    transform var(--duration-thumb) var(--ease-spring),
+    width var(--duration-thumb) var(--ease-spring),
+    background-color var(--duration-theme) var(--ease-theme);
+}
+
+.counter-pop {
+  display: inline-block;
+  animation: counter-pop var(--duration-counter) var(--ease-spring) both;
+}
+
+.counter-roll {
+  display: inline-block;
+  animation: counter-roll-in var(--duration-counter) var(--ease-spring) both;
+}
+
+.is-armed-chime {
+  border-color: var(--chime);
+  animation: chime-halo 1.4s ease-in-out infinite;
+}
+
+.is-status-pulsing {
+  animation: status-pulse 1.5s ease-in-out infinite;
+}
+
+.is-coach-target {
+  border-color: var(--sonar);
+  animation: coach-pulse 1.6s ease-in-out infinite;
+}
+
+.screen-enter {
+  animation: screen-enter var(--duration-screen) var(--ease-spring) both;
+}
+
+.modal-enter {
+  animation: modal-enter var(--duration-modal) var(--ease-spring) both;
+}
+
+.backdrop-enter {
+  animation: backdrop-enter var(--duration-modal) var(--ease-theme) both;
+}
+
+.star-reveal {
+  animation: star-reveal 360ms var(--ease-spring) both;
+}
+
+.skeleton-arc {
+  animation: arc-spin 900ms linear infinite;
+}
+
+.skeleton-bar::after {
+  animation: skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.splash-exit-ring {
+  animation: splash-exit-ring 420ms var(--ease-spring) forwards;
+}
+
+/* Reduced motion overrides: preserve opacity feedback, stop spatial/looping motion */
+:root[data-motion="reduced"] .counter-pop,
+:root[data-motion="reduced"] .counter-roll,
+:root[data-motion="reduced"] .is-armed-chime,
+:root[data-motion="reduced"] .is-status-pulsing,
+:root[data-motion="reduced"] .is-coach-target,
+:root[data-motion="reduced"] .skeleton-arc,
+:root[data-motion="reduced"] .skeleton-bar::after,
+:root[data-motion="reduced"] .splash-exit-ring {
+  animation: none;
+}
+
+:root[data-motion="reduced"] .segmented-thumb {
+  transition: background-color var(--duration-theme) var(--ease-theme);
+}
+
+:root[data-motion="reduced"] .screen-enter,
+:root[data-motion="reduced"] .star-reveal {
+  animation: screen-enter-fade var(--duration-screen) ease both;
+}
+
+:root[data-motion="reduced"] .modal-enter,
+:root[data-motion="reduced"] .backdrop-enter {
+  animation: screen-enter-fade var(--duration-modal) ease both;
+}
+
+:root[data-motion="reduced"] .is-armed-chime {
+  box-shadow: 0 0 0 2px var(--chime), var(--shadow-glass);
+}
+
+:root[data-motion="reduced"] .is-coach-target {
+  box-shadow: 0 0 0 2px var(--sonar), var(--shadow-glass);
+}
+
+:root[data-motion="reduced"] .skeleton-bar::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .counter-pop,
+  :root:not([data-motion="full"]) .counter-roll,
+  :root:not([data-motion="full"]) .is-armed-chime,
+  :root:not([data-motion="full"]) .is-status-pulsing,
+  :root:not([data-motion="full"]) .is-coach-target,
+  :root:not([data-motion="full"]) .skeleton-arc,
+  :root:not([data-motion="full"]) .skeleton-bar::after,
+  :root:not([data-motion="full"]) .splash-exit-ring {
+    animation: none;
+  }
+
+  :root:not([data-motion="full"]) .segmented-thumb {
+    transition: background-color var(--duration-theme) var(--ease-theme);
+  }
+
+  :root:not([data-motion="full"]) .screen-enter,
+  :root:not([data-motion="full"]) .star-reveal {
+    animation: screen-enter-fade var(--duration-screen) ease both;
+  }
+
+  :root:not([data-motion="full"]) .modal-enter,
+  :root:not([data-motion="full"]) .backdrop-enter {
+    animation: screen-enter-fade var(--duration-modal) ease both;
+  }
+
+  :root:not([data-motion="full"]) .is-armed-chime {
+    box-shadow: 0 0 0 2px var(--chime), var(--shadow-glass);
+  }
+
+  :root:not([data-motion="full"]) .is-coach-target {
+    box-shadow: 0 0 0 2px var(--sonar), var(--shadow-glass);
+  }
+
+  :root:not([data-motion="full"]) .skeleton-bar::after {
+    display: none;
+  }
+}
